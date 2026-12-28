@@ -76,7 +76,7 @@ export default function Arena() {
 
   const menu = (
     <div className="row center">
-      <button className="btn" disabled={busy} onClick={() => start("story")}>Naya mission</button>
+      <button className="btn" disabled={busy} onClick={() => start("story")}>New mission</button>
       <button className="btn ghost" disabled={busy} onClick={() => start("daily")}>Daily challenge</button>
     </div>
   );
@@ -84,7 +84,7 @@ export default function Arena() {
   if (!mission) {
     return (
       <section className="hero">
-        <h1>Tayyar ho?</h1>
+        <h1>Ready?</h1>
         {menu}
         {error && <p className="bad">{error}</p>}
       </section>
@@ -121,10 +121,10 @@ export default function Arena() {
           ))}
           <span className="hazard">{solved ? "✨" : scene.hazard}</span>
         </div>
-        {mission.status === "briefing" && <p className="center">Kisko bachana hai? Character par click karo, timer shuru ho jayega.</p>}
-        {mission.replay && <p className="center">Yeh question aap pehle dekh chuke hain, is par points nahi milenge.</p>}
-        {solved && <h2 className="good center">🎉 {mission.hero} bach gaya! +{result.points} points · {formatTime(result.timeMs)}</h2>}
-        {lost && <h2 className="bad center">💥 Time khatam! {mission.hero} ko nahi bacha sake.</h2>}
+        {mission.status === "briefing" && <p className="center">Who needs saving? Click a character to start the timer.</p>}
+        {mission.replay && <p className="center">You've seen this question before, so no points will be awarded.</p>}
+        {solved && <h2 className="good center">🎉 {mission.hero} escaped! +{result.points} points · {formatTime(result.timeMs)}</h2>}
+        {lost && <h2 className="bad center">💥 Time's up! You couldn't save {mission.hero}.</h2>}
         {(solved || lost) && menu}
       </div>
 
@@ -156,7 +156,7 @@ export default function Arena() {
                 <button
                   className="btn ghost"
                   disabled={busy}
-                  onClick={() => confirm("Mission chhorna hai?") && act(async () => { await api("/api/mission", "DELETE"); setMission(null); setResult(null); })}
+                  onClick={() => confirm("Leave the mission?") && act(async () => { await api("/api/mission", "DELETE"); setMission(null); setResult(null); })}
                 >
                   Give up
                 </button>
@@ -174,7 +174,7 @@ export default function Arena() {
               <div>
                 <p className={result.ok ? "good" : "bad"}>{result.passed}/{result.total} tests pass</p>
                 {result.error && <pre>{result.error}</pre>}
-                {result.output && <pre>Aap ka output: {result.output}</pre>}
+                {result.output && <pre>Your output: {result.output}</pre>}
               </div>
             )}
           </div>

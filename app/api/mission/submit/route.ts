@@ -9,7 +9,7 @@ export async function POST(req: Request) {
   return withUser(async (user) => {
     const { code, language, final } = body;
     if (typeof code !== "string" || !code.trim() || code.length > 20_000 || !isLanguage(language)) {
-      throw new GameError("Code ya language ghalat hai");
+      throw new GameError("Invalid code or language");
     }
     return submit(user._id, code, language, final === true);
   });

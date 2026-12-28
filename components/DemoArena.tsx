@@ -79,9 +79,9 @@ export default function DemoArena() {
         {result && (
           <div>
             <p className={result.ok ? "good" : "bad"}>{result.passed}/{result.total} tests pass</p>
-            {result.solved && <p className="good">Demo mission complete! Profile/leaderboard mein save nahi hua.</p>}
+            {result.solved && <p className="good">Demo mission complete! It wasn't saved to your profile or the leaderboard.</p>}
             {result.error && <pre>{result.error}</pre>}
-            {result.output && <pre>Aap ka output: {result.output}</pre>}
+            {result.output && <pre>Your output: {result.output}</pre>}
           </div>
         )}
       </div>

@@ -4,7 +4,7 @@ export default function Demo() {
   return (
     <>
       <h1>Demo mission</h1>
-      <p>Yeh practice mode hai. Demo result profile ya leaderboard mein save nahi hota.</p>
+      <p>This is practice mode. Demo results aren't saved to your profile or the leaderboard.</p>
       <DemoArena />
     </>
   );

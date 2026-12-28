@@ -24,7 +24,7 @@ export default function Leaderboard() {
       <h1>🌍 Live Leaderboard</h1>
       <div className="row">
         <button className={`btn ${tab === "global" ? "" : "ghost"}`} onClick={() => setTab("global")}>Global</button>
-        <button className={`btn ${tab === "daily" ? "" : "ghost"}`} onClick={() => setTab("daily")}>Aaj ka challenge</button>
+        <button className={`btn ${tab === "daily" ? "" : "ghost"}`} onClick={() => setTab("daily")}>Today's challenge</button>
       </div>
       <div className="card">
         {!board ? <p>Loading...</p> : tab === "global" ? (

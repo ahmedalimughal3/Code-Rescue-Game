@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import "./globals.css";
 
-export const metadata: Metadata = { title: "Code Rescue", description: "Code likho, character bachao" };
+export const metadata: Metadata = { title: "Code Rescue", description: "Write code and save characters" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

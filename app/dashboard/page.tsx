@@ -48,7 +48,7 @@ export default async function Dashboard() {
 
   return (
     <>
-      <h1>{user.name} ka dashboard</h1>
+      <h1>{user.name}'s dashboard</h1>
       <div className="grid">
         {cards.map(([label, value]) => (
           <div key={label} className="card center">
@@ -65,8 +65,8 @@ export default async function Dashboard() {
         <h3>Improvement</h3>
         <p>
           {change === null
-            ? "Comparison ke liye 20 missions mukammal karein."
-            : `Aakhri 10 missions: ${recent.rate}% success (pichle 10 se ${change >= 0 ? "+" : ""}${change}%)`}
+            ? "Complete 20 missions to compare results."
+            : `Last 10 missions: ${recent.rate}% success (${change >= 0 ? "+" : ""}${change}% from the previous 10)`}
         </p>
         <div className="chart">
           {weeks.map((count, i) => (
@@ -80,7 +80,7 @@ export default async function Dashboard() {
       </div>
       <div className="card">
         <h3>Topic strength</h3>
-        {!topics.length && <p>Abhi koi mission mukammal nahi hua.</p>}
+        {!topics.length && <p>No missions have been completed yet.</p>}
         {topics.map((t) => (
           <div key={t.topic}>
             <p>{t.topic}: {t.rate}% ({t.total} missions)</p>

@@ -7,12 +7,12 @@ export interface Scene {
 }
 
 export const SCENES: Scene[] = [
-  { id: "fire", title: "Burning Tower", story: "Tower mein aag lag gayi hai. Lift ka control code se hi khulega.", hazard: "🔥", color: "#ff6b35" },
-  { id: "flood", title: "Sinking Ship", story: "Jahaz doob raha hai. Lifeboat ka lock code maang raha hai.", hazard: "🌊", color: "#2e9cff" },
-  { id: "bomb", title: "Time Bomb", story: "Lab mein bomb laga hai. Sahi program hi isay defuse karega.", hazard: "💣", color: "#ff3b6b" },
-  { id: "space", title: "Oxygen Leak", story: "Space station se oxygen nikal rahi hai. Airlock reboot karo.", hazard: "☄️", color: "#9b7bff" },
-  { id: "ice", title: "Frozen Cave", story: "Cave barf se band ho rahi hai. Drill robot ko program karo.", hazard: "❄️", color: "#7fe7ff" },
-  { id: "virus", title: "Virus Outbreak", story: "Server room lock ho gaya hai aur virus phail raha hai.", hazard: "🦠", color: "#5cff8a" },
+  { id: "fire", title: "Burning Tower", story: "A fire has engulfed the tower. The lift controls will open only with the correct code.", hazard: "🔥", color: "#ff6b35" },
+  { id: "flood", title: "Sinking Ship", story: "The ship is sinking. The lifeboat lock requires a code.", hazard: "🌊", color: "#2e9cff" },
+  { id: "bomb", title: "Time Bomb", story: "A bomb is in the lab. Only the right program can defuse it.", hazard: "💣", color: "#ff3b6b" },
+  { id: "space", title: "Oxygen Leak", story: "Oxygen is leaking from the space station. Reboot the airlock.", hazard: "☄️", color: "#9b7bff" },
+  { id: "ice", title: "Frozen Cave", story: "The cave is closing with ice. Program the drill robot.", hazard: "❄️", color: "#7fe7ff" },
+  { id: "virus", title: "Virus Outbreak", story: "The server room is locked and a virus is spreading.", hazard: "🦠", color: "#5cff8a" },
 ];
 
 export const CHARACTERS = [

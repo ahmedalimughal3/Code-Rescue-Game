@@ -1,7 +1,7 @@
 export const DEMO_QUESTION = {
   title: "Power Cells",
   topic: "arrays",
-  statement: "Sab cells ki total energy (array ka sum) nikalo.",
+  statement: "Calculate the total energy of all cells (the sum of the array).",
   inputFormat: "Line 1: n. Line 2: n integers (space separated).",
   outputFormat: "Sum",
   samples: [

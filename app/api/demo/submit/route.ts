@@ -8,7 +8,7 @@ export async function POST(req: Request) {
     const body = await req.json().catch(() => ({}));
     const { code, language, final } = body;
     if (typeof code !== "string" || !code.trim() || code.length > 20_000 || !isLanguage(language)) {
-      return NextResponse.json({ error: "Code ya language ghalat hai" }, { status: 400 });
+      return NextResponse.json({ error: "Invalid code or language" }, { status: 400 });
     }
 
     const tests = final === true ? DEMO_TESTS : DEMO_TESTS.slice(0, 2);
@@ -17,11 +17,11 @@ export async function POST(req: Request) {
     return NextResponse.json({
       ...verdict,
       output: hidden ? "" : verdict.output,
-      error: hidden && verdict.error ? "Hidden test par error aaya" : verdict.error,
+      error: hidden && verdict.error ? "An error occurred in a hidden test" : verdict.error,
       solved: final === true && verdict.ok,
     });
   } catch (error) {
     console.error(error);
-    return NextResponse.json({ error: "Demo server error. Dobara koshish karein." }, { status: 500 });
+    return NextResponse.json({ error: "Demo server error. Please try again." }, { status: 500 });
   }
 }

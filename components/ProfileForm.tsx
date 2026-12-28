@@ -3,7 +3,7 @@
 import { useState } from "react";
 
 const FIELDS = [
-  ["name", "Naam", "text"],
+  ["name", "Name", "text"],
   ["email", "Email", "email"],
   ["linkedin", "LinkedIn link", "url"],
   ["github", "GitHub link", "url"],
@@ -18,12 +18,12 @@ export default function ProfileForm({ initial }: { initial: Record<(typeof FIELD
     e.preventDefault();
     const res = await fetch("/api/profile", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(form) });
     const data = await res.json();
-    setMessage(res.ok ? "Profile save ho gaya ✅" : data.error);
+    setMessage(res.ok ? "Profile saved ✅" : data.error);
   }
 
   return (
     <form className="card form" onSubmit={save}>
-      <h1>Aap ka profile</h1>
+      <h1>Your profile</h1>
       {FIELDS.map(([key, label, type]) => (
         <label key={key}>
           {label}

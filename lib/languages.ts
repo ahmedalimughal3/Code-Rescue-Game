@@ -15,7 +15,7 @@ export const LANGUAGES: Record<Language, LanguageInfo> = {
     starter: `const input = require("fs").readFileSync(0, "utf8").trim();
 const lines = input.split("\\n");
 
-// apna solution yahan likho aur console.log se answer print karo
+// Write your solution here and print the answer with console.log
 `,
   },
   typescript: {
@@ -26,7 +26,7 @@ const lines = input.split("\\n");
 const input: string = require("fs").readFileSync(0, "utf8").trim();
 const lines: string[] = input.split("\\n");
 
-// apna solution yahan likho aur console.log se answer print karo
+// Write your solution here and print the answer with console.log
 `,
   },
   python: {
@@ -36,7 +36,7 @@ const lines: string[] = input.split("\\n");
     starter: `import sys
 lines = sys.stdin.read().strip().split("\\n")
 
-# apna solution yahan likho aur print() se answer do
+# Write your solution here and print the answer with print()
 `,
   },
   java: {
@@ -48,7 +48,7 @@ lines = sys.stdin.read().strip().split("\\n")
 public class Main {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        // apna solution yahan likho
+        // Write your solution here
     }
 }
 `,
@@ -61,7 +61,7 @@ public class Main {
 using namespace std;
 
 int main() {
-    // apna solution yahan likho
+    // Write your solution here
     return 0;
 }
 `,

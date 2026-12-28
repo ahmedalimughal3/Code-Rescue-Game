@@ -108,7 +108,7 @@ export async function startMission(user: UserDoc, mode: MissionMode): Promise<Mi
 
   const dateKey = mode === "daily" ? todayKey() : undefined;
   if (dateKey && (await missions.findOne({ userId: user._id, dateKey, mode: "daily" }))) {
-    throw new GameError("Aaj ka daily challenge ho chuka hai. Kal phir aana!");
+    throw new GameError("You've already completed today's daily challenge. Come back tomorrow!");
   }
   const picked = dateKey
     ? await dailyQuestion().then(async (question) => ({ question, replay: (await seenSlugs(user._id)).includes(question.slug) }))
@@ -136,8 +136,8 @@ export async function startMission(user: UserDoc, mode: MissionMode): Promise<Mi
 export async function beginMission(userId: ObjectId, hero: string): Promise<MissionDoc> {
   const { missions } = await collections();
   const mission = await openMission(userId);
-  if (!mission || mission.status !== "briefing") throw new GameError("Koi naya mission nahi hai");
-  if (!mission.characters.some((c) => c.name === hero)) throw new GameError("Character ghalat hai");
+  if (!mission || mission.status !== "briefing") throw new GameError("No new mission is available");
+  if (!mission.characters.some((c) => c.name === hero)) throw new GameError("Invalid character");
   const startedAt = new Date();
   const update = { status: "active" as const, hero, startedAt, expiresAt: new Date(startedAt.getTime() + MISSION_MS) };
   await missions.updateOne({ _id: mission._id, status: "briefing" }, { $set: update });
@@ -153,7 +153,7 @@ export async function submit(userId: ObjectId, code: string, language: Language,
   const receivedAt = new Date();
   const { missions, users, questions } = await collections();
   const mission = await openMission(userId);
-  if (!mission || mission.status !== "active" || receivedAt > mission.expiresAt!) throw new GameError("Time khatam ya mission band hai", 409);
+  if (!mission || mission.status !== "active" || receivedAt > mission.expiresAt!) throw new GameError("Time is up or the mission has ended", 409);
 
   const lock = await missions.updateOne(
     {
@@ -166,7 +166,7 @@ export async function submit(userId: ObjectId, code: string, language: Language,
     },
     { $set: { lastRunAt: receivedAt, judging: true } },
   );
-  if (!lock.modifiedCount) throw new GameError("Thora ruko, pichla run abhi mukammal nahi hua (5 sec)", 429);
+  if (!lock.modifiedCount) throw new GameError("Wait a moment; the previous run hasn't finished (5 sec)", 429);
 
   try {
     const question = (await questions.findOne({ slug: mission.questionSlug }))!;
@@ -174,7 +174,7 @@ export async function submit(userId: ObjectId, code: string, language: Language,
     const verdict = await judge(code, language, tests);
     // Details of hidden tests are never sent to the player.
     const hidden = verdict.failedIndex !== null && verdict.failedIndex >= question.sampleCount;
-    const result = { ...verdict, output: hidden ? "" : verdict.output, error: hidden && verdict.error ? "Hidden test par error aaya" : verdict.error };
+    const result = { ...verdict, output: hidden ? "" : verdict.output, error: hidden && verdict.error ? "An error occurred in a hidden test" : verdict.error };
     if (!final || !verdict.ok) return { ...result, solved: false, points: 0, timeMs: 0 };
 
     const timeMs = receivedAt.getTime() - mission.startedAt!.getTime();
